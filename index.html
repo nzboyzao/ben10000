@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr. Smoothy • CARDÁPIO COMPLETO COM FOTOS</title>
+  <!-- Bootstrap Icons + CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FONTES CARTOON LOUCAS -->
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Fredoka+One&family=Luckiest+Guy&family=Righteous&family=Rubik+Bubbles&family=Comic+Neue:wght@700&family=Bangers&family=Chewy&family=Patrick+Hand&family=Gloria+Hallelujah&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <!-- Animate.css para animações extras -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    /* ===== RESET E VARIÁVEIS ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --roxo-deep: #4b0082;
+      --roxo-medio: #8a2be2;
+      --roxo-claro: #b87cf7;
+      --roxo-escuro: #2e0047;
+      --roxo-neon: #bf5eff;
+      --verneon: #5eff00;
+      --verneon-escuro: #3bb300;
+      --verneon-claro: #a6ff7a;
+      --amarelo-explosao: #ffde22;
+      --amarelo-ouro: #ffb700;
+      --laranja-cartoon: #ff9914;
+      --laranja-queimado: #cc7a00;
+      --vermelho-choque: #ff3131;
+      --vermelho-fogo: #ff5a5a;
+      --rosa-choque: #ff44cc;
+      --rosa-pink: #ff69b4;
+      --azul-celestial: #33ccff;
+      --azul-turquesa: #00ffff;
+      --verde-agua: #7fffd4;
+      --preto-cartoon: #0f0f0f;
+      --preto-fosco: #1a1a1a;
+      --branco-sujo: #fff3c9;
+      --branco-neve: #fffafa;
+      --marrom-cafe: #8b4513;
+      --marrom-claro: #d2691e;
+      --cinza-claro: #f0f0f0;
+      --cinza-medio: #cccccc;
+      --dourado: #ffd700;
+      --prateado: #c0c0c0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff0d4 0%, #ffe4b5 50%, #ffd4a0 100%);
+      font-family: 'Righteous', cursive;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(255, 223, 0, 0.1) 0%, transparent 30%),
+                  radial-gradient(circle at 90% 80%, rgba(94, 255, 0, 0.1) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== TIPOGRAFIA CARTOON LOUCA ===== */
+    h1, h2, h3, .cartoon-title, .nav-link-custom, .btn {
+      font-family: 'Luckiest Guy', cursive;
+      letter-spacing: 1.5px;
+    }
+
+    .hero-badge, .price-tag, .categoria-titulo {
+      font-family: 'Bowlby One SC', cursive;
+    }
+
+    p, .section-subtitle, .descricao-item {
+      font-family: 'Fredoka One', sans-serif;
+    }
+
+    .item-nome {
+      font-family: 'Rubik Bubbles', cursive;
+      letter-spacing: 1px;
+    }
+
+    .preco-promo {
+      font-family: 'Bangers', cursive;
+    }
+
+    .cardapio-numero {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.8rem;
+    }
+
+    /* ===== EFEITO DE CONTOUR PRETO CARTOON ===== */
+    .cartoon-outline {
+      text-shadow: 4px 4px 0 #000, 7px 7px 0 rgba(0,0,0,0.3);
+    }
+
+    .section-title {
+      font-size: clamp(3rem, 9vw, 5rem);
+      background: linear-gradient(145deg, var(--roxo-deep), var(--roxo-medio), var(--roxo-neon));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 5px 5px 0 var(--amarelo-explosao), 8px 8px 0 #000, 11px 11px 0 rgba(94, 255, 0, 0.5);
+      margin-bottom: 30px;
+      transform: rotate(-0.5deg);
+      display: inline-block;
+      animation: titleGlow 3s infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 5px 5px 0 var(--amarelo-explosao), 8px 8px 0 #000, 11px 11px 0 rgba(94, 255, 0, 0.5); }
+      50% { text-shadow: 8px 8px 0 var(--amarelo-ouro), 11px 11px 0 #000, 14px 14px 0 rgba(94, 255, 0, 0.8); }
+    }
+
+    /* ===== NAVBAR RADICAL ===== */
+    .navbar-omni {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      max-width: 1400px;
+      z-index: 9999;
+      animation: navbarFloat 5s infinite;
+    }
+
+    @keyframes navbarFloat {
+      0%, 100% { top: 15px; }
+      50% { top: 20px; }
+    }
+
+    .omni-container {
+      background: linear-gradient(45deg, #6a0dad, #4b0082, #32006b);
+      border-radius: 80px 80px 40px 40px;
+      padding: 10px 25px;
+      border: 5px solid var(--verneon);
+      box-shadow: 0 20px 0 #003d00, 0 25px 30px black, 0 0 30px rgba(94, 255, 0, 0.5);
+      position: relative;
+      backdrop-filter: blur(5px);
+    }
+
+    .omni-container::after {
+      content: "";
+      position: absolute;
+      bottom: -25px;
+      left: 30px;
+      right: 30px;
+      height: 30px;
+      background: repeating-linear-gradient(45deg, var(--verneon) 0px, var(--verneon) 15px, transparent 15px, transparent 25px);
+      border-radius: 0 0 40px 40px;
+      z-index: -1;
+      animation: neonMove 3s linear infinite;
+    }
+
+    @keyframes neonMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 50px 0; }
+    }
+
+    .logo-img {
+      height: 95px;
+      filter: drop-shadow(0 12px 0 #3a0066) drop-shadow(0 18px 15px black);
+      transition: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .logo-img:hover {
+      transform: scale(1.15) rotate(-8deg);
+      filter: drop-shadow(0 18px 0 #5200aa) drop-shadow(0 25px 20px black);
+    }
+
+    .search-box-omni {
+      background: white;
+      border: 5px solid var(--verneon);
+      border-radius: 60px;
+      overflow: hidden;
+      box-shadow: 0 8px 0 #2b7300, inset 0 2px 15px #b57cff;
+      transition: 0.3s;
+    }
+
+    .search-box-omni:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 0 #2b7300, 0 0 30px var(--verneon);
+    }
+
+    .search-box-omni input {
+      border: none;
+      padding: 15px 25px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      background: #fffacd;
+    }
+
+    .search-box-omni button {
+      background: var(--verneon);
+      border: none;
+      font-weight: 900;
+      padding: 15px 35px;
+      color: black;
+      font-size: 1.3rem;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+      font-family: 'Bowlby One SC', cursive;
+      transition: 0.2s;
+    }
+
+    .search-box-omni button:hover {
+      background: var(--amarelo-explosao);
+      transform: scale(1.05);
+    }
+
+    .nav-link-custom {
+      color: white !important;
+      font-size: 1.4rem;
+      margin: 0 12px;
+      padding: 10px 20px !important;
+      background: rgba(0,0,0,0.3);
+      border-radius: 40px;
+      border: 3px solid transparent;
+      transform: skew(-5deg);
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link-custom::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .nav-link-custom:hover::before {
+      left: 100%;
+    }
+
+    .nav-link-custom:hover {
+      background: var(--verneon);
+      color: black !important;
+      border-color: var(--amarelo-explosao);
+      transform: skew(-5deg) scale(1.1);
+      box-shadow: 0 0 30px var(--verneon);
+    }
+
+    /* ===== HERO ===== */
+    .hero-smoothy {
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, #c08ef5, #4b0082, #2d0040);
+      padding-top: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-smoothy::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 0, 0.2);
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: moveBlob 15s infinite;
+    }
+
+    .hero-smoothy::after {
+      content: "";
+      position: absolute;
+      bottom: -50px;
+      right: -50px;
+      width: 300px;
+      height: 300px;
+      background: rgba(94, 255, 0, 0.2);
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: moveBlob2 18s infinite reverse;
+    }
+
+    @keyframes moveBlob {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(100px, 50px); }
+      50% { transform: translate(50px, 150px); }
+      75% { transform: translate(-50px, 50px); }
+    }
+
+    @keyframes moveBlob2 {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-100px, -50px); }
+      50% { transform: translate(-50px, -150px); }
+      75% { transform: translate(50px, -50px); }
+    }
+
+    .hero-badge {
+      background: linear-gradient(145deg, black, #1a1a1a);
+      color: var(--verneon);
+      padding: 18px 45px;
+      border-radius: 60px 60px 60px 0;
+      font-size: 2rem;
+      border: 6px solid var(--amarelo-explosao);
+      box-shadow: 15px 15px 0 #2d004d, 0 0 40px var(--verneon);
+      transform: rotate(-2deg);
+      display: inline-block;
+      margin-bottom: 30px;
+      transition: 0.3s;
+      animation: badgeGlow 3s infinite;
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 15px 15px 0 #2d004d, 0 0 40px var(--verneon); }
+      50% { box-shadow: 20px 20px 0 #3a0066, 0 0 70px var(--verneon-claro); }
+    }
+
+    .hero-badge:hover {
+      transform: rotate(0deg) scale(1.1);
+      box-shadow: 20px 20px 0 #4a007a, 0 0 60px var(--verneon);
+    }
+
+    .hero h1 {
+      font-size: clamp(4rem, 12vw, 8rem);
+      color: white;
+      text-shadow: 8px 8px 0 #3c0066, 12px 12px 0 black, 18px 18px 0 var(--verneon);
+      line-height: 0.85;
+      animation: heroText 4s infinite;
+    }
+
+    @keyframes heroText {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .floating-logo {
+      max-width: 110%;
+      filter: drop-shadow(25px 25px 0 #4f0099) drop-shadow(0 0 50px rgba(255, 255, 0, 0.5));
+      animation: flutuarSuper 3s infinite;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .floating-logo:hover {
+      animation: none;
+      transform: scale(1.25) rotate(15deg);
+      filter: drop-shadow(35px 35px 0 #6f00b3) drop-shadow(0 0 80px var(--verneon));
+    }
+
+    @keyframes flutuarSuper {
+      0% { transform: translateY(0px) rotate(-4deg); }
+      25% { transform: translateY(-25px) rotate(4deg); }
+      50% { transform: translateY(10px) rotate(-2deg); }
+      75% { transform: translateY(-15px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(-4deg); }
+    }
+
+    /* ===== CARROSSEL PRINCIPAL ===== */
+    .carrossel-mutante {
+      background: linear-gradient(145deg, #ffd966, #ffb347);
+      border-radius: 100px 100px 50px 50px;
+      padding: 20px;
+      border: 10px solid var(--roxo-medio);
+      box-shadow: 30px 30px 0 #2e1b49, 0 30px 30px black, 0 0 50px var(--verneon);
+      margin-top: 60px;
+      transition: 0.3s;
+      animation: carrosselGlow 5s infinite;
+    }
+
+    @keyframes carrosselGlow {
+      0%, 100% { box-shadow: 30px 30px 0 #2e1b49, 0 30px 30px black, 0 0 50px var(--verneon); }
+      50% { box-shadow: 35px 35px 0 #3a1f5a, 0 35px 35px black, 0 0 80px var(--verneon-claro); }
+    }
+
+    .carrossel-mutante:hover {
+      transform: translateY(-10px);
+      box-shadow: 35px 35px 0 #3a1f5a, 0 35px 35px black;
+    }
+
+    .carrossel-mutante .carousel-item img {
+      height: 380px;
+      object-fit: cover;
+      border-radius: 60px 60px 30px 30px;
+      border: 8px solid var(--verneon);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .carrossel-mutante .carousel-item img:hover {
+      filter: brightness(1.15) contrast(1.2);
+      border-color: var(--amarelo-explosao);
+      transform: scale(1.02);
+    }
+
+    .carrossel-mutante .carousel-caption {
+      background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent);
+      border-radius: 50px;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      padding: 20px;
+      font-family: 'Bowlby One SC', cursive;
+      backdrop-filter: blur(5px);
+    }
+
+    /* ===== CARDÁPIO REDONDO E FLUTUANTE COM FOTOS ===== */
+    .cardapio-section {
+      background: linear-gradient(145deg, #ffecd2, #fcb69f);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+
+    .cardapio-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 223, 0, 0.2) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(94, 255, 0, 0.2) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    /* Categorias */
+    .categoria-titulo {
+      font-size: 3.5rem;
+      background: linear-gradient(145deg, var(--roxo-deep), var(--roxo-medio), var(--roxo-neon));
+      color: white;
+      display: inline-block;
+      padding: 20px 60px;
+      border-radius: 80px 30px 80px 30px;
+      border: 8px solid var(--amarelo-explosao);
+      box-shadow: 20px 20px 0 #2c0047, 0 0 50px var(--verneon);
+      margin: 50px 0 40px;
+      transform: rotate(-1deg);
+      text-shadow: 5px 5px 0 black, 8px 8px 0 rgba(0,0,0,0.5);
+      animation: categoriaFloat 4s infinite;
+    }
+
+    @keyframes categoriaFloat {
+      0%, 100% { transform: rotate(-1deg) translateY(0); }
+      50% { transform: rotate(-1deg) translateY(-10px); }
+    }
+
+    .categoria-titulo:hover {
+      animation: none;
+      transform: rotate(0deg) scale(1.05);
+      box-shadow: 25px 25px 0 #3a0057, 0 0 70px var(--verneon-claro);
+    }
+
+    /* Cards do cardápio - REDONDOS E FLUTUANTES COM FOTOS */
+    .menu-card-wrapper {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: 0.3s;
+      height: 100%;
+      perspective: 1000px;
+    }
+
+    .menu-card-wrapper:hover {
+      text-decoration: none;
+      color: inherit;
+      z-index: 10;
+    }
+
+    .menu-card {
+      background: linear-gradient(145deg, #ffffff, #fff5e6);
+      border: none;
+      border-radius: 120px 40px 120px 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 35px -10px rgba(0,0,0,0.5), 0 0 0 8px var(--roxo-medio), 0 0 0 12px var(--verneon);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      position: relative;
+      animation: cardFloatSuper 5s infinite ease-in-out;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transform-origin: center;
+    }
+
+    @keyframes cardFloatSuper {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-15px) rotate(1deg); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+      75% { transform: translateY(-20px) rotate(0.5deg); }
+    }
+
+    .menu-card:hover {
+      transform: translateY(-30px) scale(1.07) rotate(2deg);
+      box-shadow: 0 40px 50px -15px black, 0 0 0 10px var(--verneon), 0 0 0 16px var(--amarelo-explosao), 0 0 40px var(--verneon);
+      animation: none;
+    }
+
+    .menu-card:active {
+      transform: translateY(-15px) scale(1.03) rotate(1deg);
+      box-shadow: 0 30px 40px -12px black, 0 0 0 8px var(--amarelo-explosao), 0 0 0 14px var(--verneon);
+    }
+
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      background: linear-gradient(45deg, var(--verneon), var(--amarelo-explosao), var(--roxo-neon), var(--verneon));
+      border-radius: 125px 45px 125px 45px;
+      z-index: -1;
+      opacity: 0;
+      transition: 0.4s;
+      filter: blur(8px);
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+      animation: borderGlow 2s infinite;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { opacity: 0.8; filter: blur(10px); }
+      50% { opacity: 1; filter: blur(15px); }
+    }
+
+    /* ===== ESTILO AJUSTADO PARA FOTOS 1024x1024 ===== */
+    .menu-foto {
+      width: 100%;
+      height: 250px; /* Aumentado para fotos quadradas */
+      object-fit: cover; /* Mantém a proporção cortando se necessário */
+      object-position: center; /* Centraliza a imagem */
+      border-bottom: 8px solid var(--verneon);
+      transition: 0.3s;
+      display: block;
+      aspect-ratio: 1/1; /* Força proporção quadrada */
+    }
+
+    .menu-card:hover .menu-foto {
+      transform: scale(1.08); /* Aumenta um pouco mais no hover */
+      border-bottom-color: var(--amarelo-explosao);
+    }
+
+    /* Fallback para quando não houver foto */
+    .menu-foto-placeholder {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(145deg, #cccccc, #999999);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem; /* Aumentado */
+      color: white;
+      text-shadow: 3px 3px 0 black;
+      border-bottom: 8px solid var(--verneon);
+      aspect-ratio: 1/1;
+    }
+
+    .item-nome {
+      font-size: 2rem;
+      margin: 15px 0 8px;
+      color: var(--roxo-deep);
+      text-shadow: 2px 2px 0 var(--amarelo-explosao);
+      transition: 0.3s;
+    }
+
+    .menu-card:hover .item-nome {
+      color: var(--roxo-medio);
+      text-shadow: 3px 3px 0 var(--verneon);
+      transform: scale(1.05);
+    }
+
+    .descricao-item {
+      font-size: 1.1rem;
+      color: #444;
+      min-height: 70px;
+      padding: 0 10px;
+      transition: 0.3s;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.2rem;
+    }
+
+    .preco-item {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--vermelho-choque);
+      text-shadow: 2px 2px 0 #ffd966, 4px 4px 0 rgba(0,0,0,0.2);
+      margin: 15px 0;
+      transition: 0.3s;
+    }
+
+    .price-tag {
+      background: linear-gradient(145deg, var(--vermelho-choque), #ff5a5a);
+      color: white;
+      font-size: 2.2rem;
+      padding: 10px 35px;
+      border-radius: 60px 20px 60px 20px;
+      border: 6px solid var(--amarelo-explosao);
+      display: inline-block;
+      box-shadow: 10px 10px 0 #7a0000, 0 0 30px rgba(255, 49, 49, 0.5);
+      transition: 0.3s;
+      font-family: 'Bowlby One SC', cursive;
+      animation: pricePulse 2s infinite;
+    }
+
+    @keyframes pricePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .menu-card:hover .price-tag {
+      transform: scale(1.15) rotate(-3deg);
+      background: linear-gradient(145deg, #ff4f4f, #ff3131);
+      box-shadow: 15px 15px 0 #a00000, 0 0 50px #ff3131;
+      border-color: var(--verneon);
+    }
+
+    /* Badge de promoção */
+    .promo-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--amarelo-explosao);
+      color: black;
+      font-size: 1.3rem;
+      padding: 8px 18px;
+      border-radius: 40px 10px 40px 10px;
+      border: 3px solid var(--verneon);
+      transform: rotate(15deg);
+      z-index: 10;
+      font-family: 'Bangers', cursive;
+      box-shadow: 5px 5px 0 #b87c00;
+      animation: promoSpin 4s infinite;
+    }
+
+    @keyframes promoSpin {
+      0%, 100% { transform: rotate(15deg) scale(1); }
+      50% { transform: rotate(25deg) scale(1.1); }
+    }
+
+    /* Efeito de brilho */
+    .menu-card::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+      opacity: 0;
+      transition: 0.5s;
+      pointer-events: none;
+    }
+
+    .menu-card:hover::after {
+      opacity: 1;
+      animation: shine 1.5s infinite;
+    }
+
+    @keyframes shine {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(10%, 10%) rotate(5deg); }
+      50% { transform: translate(-5%, 5%) rotate(-5deg); }
+      75% { transform: translate(5%, -5%) rotate(3deg); }
+    }
+
+    /* ===== CARROSSEL DE BEBIDAS EM DESTAQUE ===== */
+    .destaque-carrossel {
+      background: linear-gradient(145deg, var(--roxo-escuro), #1a0b2e, #0f041f);
+      border-radius: 120px 40px 120px 40px;
+      padding: 60px 30px;
+      border: 12px solid var(--verneon);
+      box-shadow: 35px 35px 0 #1f0436, 0 0 70px var(--verneon);
+      margin: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .destaque-carrossel::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 215, 0, 0.2);
+      border-radius: 50%;
+      filter: blur(50px);
+      animation: destaqueBlob 12s infinite;
+    }
+
+    .destaque-carrossel::after {
+      content: "";
+      position: absolute;
+      bottom: -50px;
+      right: -50px;
+      width: 250px;
+      height: 250px;
+      background: rgba(94, 255, 0, 0.2);
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: destaqueBlob2 15s infinite reverse;
+    }
+
+    @keyframes destaqueBlob {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(100px, 50px); }
+      66% { transform: translate(50px, 100px); }
+    }
+
+    @keyframes destaqueBlob2 {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(-80px, -40px); }
+      66% { transform: translate(-40px, -80px); }
+    }
+
+    .destaque-card {
+      background: linear-gradient(145deg, #fffacd, #ffe5b4, #ffd4a0);
+      border: none;
+      border-radius: 150px 50px 150px 50px;
+      padding: 50px 30px;
+      box-shadow: 0 35px 40px -15px black, 0 0 0 10px var(--amarelo-explosao), 0 0 0 16px var(--verneon);
+      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      animation: destaqueCardFloat 6s infinite;
+    }
+
+    @keyframes destaqueCardFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-15px) rotate(1deg); }
+      66% { transform: translateY(-8px) rotate(-1deg); }
+    }
+
+    .destaque-card:hover {
+      transform: translateY(-30px) scale(1.08) rotate(2deg);
+      box-shadow: 0 45px 50px -15px black, 0 0 0 14px var(--verneon), 0 0 0 22px var(--amarelo-explosao), 0 0 70px var(--verneon);
+    }
+
+    .destaque-icone {
+      font-size: 10rem;
+      filter: drop-shadow(15px 15px 0 #b87c00) drop-shadow(0 0 30px gold);
+      transition: 0.3s;
+      animation: iconeRotate 8s infinite;
+    }
+
+    @keyframes iconeRotate {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      75% { transform: rotate(-10deg); }
+    }
+
+    .destaque-card:hover .destaque-icone {
+      transform: rotate(15deg) scale(1.2);
+      filter: drop-shadow(20px 20px 0 #8f6300) drop-shadow(0 0 50px var(--verneon));
+      animation: none;
+    }
+
+    .destaque-nome {
+      font-size: 3rem;
+      color: var(--roxo-deep);
+      text-shadow: 4px 4px 0 #ffd966, 7px 7px 0 rgba(0,0,0,0.2);
+      margin: 20px 0;
+    }
+
+    .destaque-preco {
+      font-size: 3rem;
+      background: linear-gradient(145deg, var(--roxo-medio), var(--roxo-deep));
+      color: white;
+      padding: 15px 45px;
+      border-radius: 60px 20px 60px 20px;
+      border: 8px solid var(--verneon);
+      display: inline-block;
+      box-shadow: 12px 12px 0 #2d004d;
+      font-family: 'Bowlby One SC', cursive;
+      animation: precoPulse 2s infinite;
+    }
+
+    @keyframes precoPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* ===== CARDS DESTAQUES ===== */
+    .card-smoothy {
+      background: linear-gradient(145deg, #fcf5d8, #fff5e6);
+      border: none;
+      border-radius: 100px 30px 100px 30px;
+      padding: 40px 25px;
+      box-shadow: 0 25px 35px -12px black, 0 0 0 8px var(--roxo-deep), 0 0 0 14px var(--verneon);
+      transform: rotate(0.8deg);
+      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      height: 100%;
+      animation: cardDestaqueFloat 5s infinite;
+    }
+
+    @keyframes cardDestaqueFloat {
+      0%, 100% { transform: rotate(0.8deg) translateY(0); }
+      50% { transform: rotate(0.8deg) translateY(-15px); }
+    }
+
+    .card-smoothy:hover {
+      transform: rotate(0deg) scale(1.07) translateY(-20px);
+      box-shadow: 0 35px 45px -15px black, 0 0 0 12px var(--verneon), 0 0 0 18px var(--amarelo-explosao), 0 0 50px var(--verneon);
+      background: linear-gradient(145deg, #fff9e6, #fff0d4);
+    }
+
+    .feature-icon-lg {
+      font-size: 6rem;
+      background: linear-gradient(145deg, var(--amarelo-explosao), var(--amarelo-ouro));
+      padding: 25px;
+      border-radius: 60px 20px 60px 20px;
+      border: 6px solid black;
+      box-shadow: 12px 12px 0 #8b5f00, 0 0 40px gold;
+      display: inline-block;
+      transition: 0.3s;
+      animation: iconSpin 8s infinite;
+    }
+
+    @keyframes iconSpin {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      75% { transform: rotate(-10deg); }
+    }
+
+    .card-smoothy:hover .feature-icon-lg {
+      transform: rotate(15deg) scale(1.3);
+      background: linear-gradient(145deg, #ffe55c, #ffd700);
+      box-shadow: 18px 18px 0 #b87c00, 0 0 60px gold;
+      animation: none;
+    }
+
+    /* ===== CAIXA ROXA ===== */
+    .box-10 {
+      background: linear-gradient(145deg, #8e3cdf, #6a1ab6, #511097);
+      border: none;
+      border-radius: 120px 30px 120px 30px;
+      padding: 45px;
+      box-shadow: 0 35px 40px -15px black, 0 0 0 10px var(--verneon), 0 0 0 16px var(--amarelo-explosao);
+      color: white;
+      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      animation: boxFloat 6s infinite;
+    }
+
+    @keyframes boxFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .box-10:hover {
+      transform: translateY(-25px) scale(1.04);
+      box-shadow: 0 45px 50px -18px black, 0 0 0 14px var(--verneon), 0 0 0 22px var(--amarelo-explosao), 0 0 70px var(--verneon);
+    }
+
+    .box-10::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+      opacity: 0;
+      transition: 0.5s;
+      pointer-events: none;
+    }
+
+    .box-10:hover::before {
+      opacity: 1;
+      animation: boxShine 2s infinite;
+    }
+
+    @keyframes boxShine {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(5%, 5%); }
+      50% { transform: translate(-5%, 5%); }
+      75% { transform: translate(5%, -5%); }
+    }
+
+    /* ===== BOTÕES ===== */
+    .btn-smoothy {
+      background: linear-gradient(145deg, var(--verneon), #7eff4a);
+      color: black;
+      font-size: 2.2rem !important;
+      padding: 18px 45px;
+      border: none;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 18px 0 #004d00, 0 22px 25px black, 0 0 40px var(--verneon);
+      transition: 0.1s linear;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      animation: btnPulse 3s infinite;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 18px 0 #004d00, 0 22px 25px black, 0 0 40px var(--verneon); }
+      50% { box-shadow: 0 20px 0 #006600, 0 25px 30px black, 0 0 70px var(--verneon-claro); }
+    }
+
+    .btn-smoothy:hover {
+      background: linear-gradient(145deg, var(--amarelo-explosao), #ffd966);
+      transform: scale(1.08);
+      box-shadow: 0 22px 0 #b87c00, 0 28px 30px black, 0 0 60px gold;
+    }
+
+    .btn-smoothy:active {
+      transform: translate(8px, 8px) scale(1.02);
+      box-shadow: 0 10px 0 #004d00, 0 15px 20px black;
+    }
+
+    .btn-outline-smoothy {
+      background: transparent;
+      border: 8px dashed white;
+      color: white;
+      font-size: 2rem;
+      padding: 18px 45px;
+      border-radius: 40px 80px 40px 80px;
+      backdrop-filter: blur(8px);
+      text-shadow: 3px 3px 0 black;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-outline-smoothy::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .btn-outline-smoothy:hover {
+      background: white;
+      color: var(--roxo-deep);
+      border: 8px solid var(--verneon);
+      transform: scale(1.08) rotate(2deg);
+      box-shadow: 0 0 50px white;
+    }
+
+    .btn-outline-smoothy:hover::before {
+      opacity: 1;
+    }
+
+    /* ===== FORM ===== */
+    .form-control-custom {
+      border: none;
+      border-radius: 80px 20px 80px 20px;
+      padding: 18px 25px;
+      background: #fffacd;
+      font-weight: bold;
+      font-size: 1.3rem;
+      transition: 0.3s;
+      box-shadow: 0 10px 0 #b87c00, 0 0 0 5px var(--roxo-deep), 0 0 0 8px var(--verneon);
+    }
+
+    .form-control-custom:focus {
+      border-color: none;
+      box-shadow: 0 15px 0 #8f6300, 0 0 0 6px var(--verneon), 0 0 0 10px var(--amarelo-explosao), 0 0 40px var(--verneon);
+      transform: scale(1.03) translateY(-5px);
+      outline: none;
+      background: #fff9e0;
+    }
+
+    /* ===== LOCALIZAÇÃO MINI CARD ===== */
+    .location-mini-card {
+      background: linear-gradient(145deg, #fffacd, #fff5e0);
+      border-left: 25px solid var(--verneon);
+      border-radius: 60px 20px 60px 20px;
+      padding: 25px;
+      font-size: 1.4rem;
+      color: black;
+      transition: 0.3s;
+      box-shadow: 0 15px 20px -8px black;
+    }
+
+    .location-mini-card:hover {
+      transform: scale(1.04) translateX(10px);
+      box-shadow: 0 20px 30px -8px black, 0 0 30px var(--verneon);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-10 {
+      background: linear-gradient(145deg, #2a2a2a, #0a0a0a, #1a1a1a);
+      border-top: 15px solid var(--verneon);
+      color: white;
+      font-size: 1.6rem;
+      padding: 40px;
+      text-shadow: 5px 5px 0 black, 8px 8px 0 rgba(0,0,0,0.5);
+      transition: 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      animation: footerPulse 5s infinite;
+    }
+
+    @keyframes footerPulse {
+      0%, 100% { border-top-color: var(--verneon); }
+      50% { border-top-color: var(--amarelo-explosao); }
+    }
+
+    .footer-10:hover {
+      border-top-color: var(--amarelo-explosao);
+      background: linear-gradient(145deg, #3a3a3a, #1a1a1a, #2a2a2a);
+      transform: scale(1.02);
+    }
+
+    .footer-10::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .footer-10:hover::before {
+      opacity: 1;
+    }
+
+    /* ===== ANIMAÇÕES EXTRAS ===== */
+    .animate-float {
+      animation: float 4s infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .animate-spin-slow {
+      animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-pulse-custom {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* ===== INSTRUÇÕES PARA FOTOS ===== */
+    .foto-info {
+      background: var(--roxo-deep);
+      color: white;
+      padding: 20px;
+      border-radius: 60px;
+      margin: 30px 0;
+      border: 5px solid var(--verneon);
+      text-align: center;
+    }
+
+    .foto-info i {
+      font-size: 2rem;
+      color: var(--amarelo-explosao);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1200px) {
+      .menu-card { border-radius: 100px 30px 100px 30px; }
+      .item-nome { font-size: 1.8rem; }
+      .price-tag { font-size: 2rem; }
+    }
+
+    @media (max-width: 991px) {
+      .navbar-omni { width: 95%; }
+      .nav-link-custom { font-size: 1.1rem; padding: 8px 12px; }
+      .hero h1 { font-size: 5rem; }
+      .categoria-titulo { font-size: 2.5rem; padding: 15px 40px; }
+      .destaque-icone { font-size: 7rem; }
+      .menu-foto, .menu-foto-placeholder { height: 200px; } /* Ajustado para tablets */
+    }
+
+    @media (max-width: 768px) {
+      .menu-card { border-radius: 80px 20px 80px 20px; }
+      .item-nome { font-size: 1.5rem; }
+      .price-tag { font-size: 1.8rem; padding: 8px 25px; }
+      .categoria-titulo { font-size: 2rem; }
+      .box-10 { padding: 30px; }
+      .menu-foto, .menu-foto-placeholder { height: 180px; }
+    }
+
+    @media (max-width: 576px) {
+      .hero-badge { font-size: 1.3rem; padding: 12px 25px; }
+      .hero h1 { font-size: 3.5rem; }
+      .btn-smoothy { font-size: 1.5rem !important; padding: 12px 25px; }
+      .item-nome { font-size: 1.3rem; }
+      .descricao-item { font-size: 0.9rem; }
+      .categoria-titulo { font-size: 1.8rem; }
+      .menu-foto, .menu-foto-placeholder { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg navbar-omni">
+    <div class="container-fluid omni-container">
+      <a class="navbar-brand p-0" href="#inicio">
+        <img src="fotos/Logo.png" alt="Mr. Smoothy" class="logo-img">
+      </a>
+
+      <div class="d-none d-lg-flex search-box-omni">
+        <input type="text" placeholder="Pesquisar no multiverso...">
+        <button><i class="bi bi-search"></i> ACHAR</button>
+      </div>
+
+      <button class="navbar-toggler text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#menuOmni">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuOmni">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#inicio">INÍCIO</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#cardapio">CARDÁPIO</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#destaques">DESTAQUES</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#localizacao">LOCAL</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#sobre">SOBRE</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#contato">CONTATO</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#promocoes">PROMOÇÕES</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="inicio" class="hero-smoothy d-flex align-items-center">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-lg-start text-center">
+          <span class="hero-badge"><i class="bi bi-lightning-fill"></i> PODER OMNITRIX <i class="bi bi-cup-straw"></i></span>
+          <h1>MR. SMOOTHY</h1>
+          <h2 class="text-warning fs-1 animate-pulse-custom">A CAFETERIA DO BEN 10</h2>
+          <p class="mt-3 fs-3 text-white"><i class="bi bi-stars"></i> O CARDÁPIO MAIS COMPLETO DO MULTIVERSO</p>
+          <div class="mt-4">
+            <a href="#cardapio" class="btn btn-smoothy"><i class="bi bi-emoji-sunglasses"></i> VER CARDÁPIO</a>
+            <a href="#localizacao" class="btn btn-outline-smoothy">ACHAR LOJA</a>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="fotos/Logo.png" class="floating-logo img-fluid" alt="logo flutuante">
+        </div>
+      </div>
+
+      <!-- ===== CARROSSEL PRINCIPAL ===== -->
+      <div class="carrossel-mutante">
+        <div id="carouselBen" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselBen" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselBen" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselBen" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#carouselBen" data-bs-slide-to="3"></button>
+            <button type="button" data-bs-target="#carouselBen" data-bs-slide-to="4"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="fotos/cafeteria.webp" class="d-block w-100" alt="fachada">
+              <div class="carousel-caption">
+                <h3 class="fw-black">🚀 FACHADA ÉPICA</h3>
+                <p>Parece que saiu da TV</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="fotos/terte.jpg" class="d-block w-100" alt="smoothies">
+              <div class="carousel-caption">
+                <h3>🥤 SMOOTHIES MUTANTES</h3>
+                <p>Sabores do XLR8</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="fotos/dentro.jpg" class="d-block w-100" alt="interior">
+              <div class="carousel-caption">
+                <h3>⚡ OMNITRIX AMBIENT</h3>
+                <p>100% cartoon</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="fotos/3 ta lindo.jpg" class="d-block w-100" alt="bar">
+              <div class="carousel-caption">
+                <h3>🍹 COQUETÉIS ESPECIAIS</h3>
+                <p>Feitos pelo Heatblast</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="fotos/equipe.jpg" class="d-block w-100" alt="equipe">
+              <div class="carousel-caption">
+                <h3>👥 EQUIPE OMNITRIX</h3>
+                <p>Prontos para te atender</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselBen" data-bs-slide="prev">
+            <span class="bg-dark p-4 rounded-circle fs-1">◀</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselBen" data-bs-slide="next">
+            <span class="bg-dark p-4 rounded-circle fs-1">▶</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSTRUÇÕES PARA ADICIONAR FOTOS ===== -->
+  <div class="container">
+    <div class="foto-info">
+      <i class="bi bi-camera-fill"></i>
+      <h3 class="mt-2">📸 FOTOS 1024x1024 AJUSTADAS</h3>
+      <p class="fs-4">Suas imagens quadradas agora se ajustam perfeitamente aos cards!</p>
+      <p class="fs-5">Todas as fotos foram configuradas para caber certinho • 18 itens com fotos</p>
+    </div>
+  </div>
+
+  <!-- ===== CARDÁPIO COMPLETO COM FOTOS ===== -->
+  <section id="cardapio" class="cardapio-section">
+    <div class="container">
+      <h2 class="section-title text-center">🍔 CARDÁPIO COMPLETO</h2>
+      <p class="text-center fs-2 mb-5" style="font-family: 'Fredoka One';">18 BEBIDAS INCRÍVEIS • 6 CATEGORIAS • TODAS COM FOTO</p>
+
+      <!-- CATEGORIA 1: SMOOTHIES ALIENÍGENAS (6 itens) -->
+      <div class="text-center">
+        <span class="categoria-titulo"><i class="bi bi-alien"></i> SMOOTHIES ALIENÍGENAS</span>
+      </div>
+      <div class="row g-5 mt-3">
+        <!-- Smoothie 1 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🍹 ALIEN SMOOTHY ADICIONADO! SABOR EXTRATERRESTRE'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🔥 TOP 1</div>
+              <img src="fotos/alien.jpg" alt="Alien Smoothie" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">👽</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">ALIEN SMOOTHY</h3>
+                <p class="descricao-item">Kiwi, limão, energético verde e glow neon. A bebida que brilha no escuro!</p>
+                <div class="preco-item"><span class="price-tag">R$ 18,00</span></div>
+                <span class="cardapio-numero">#001</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Smoothie 2 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🔥 QUADRUPLE FIRE! BEBIDA DO HEATBLAST'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🌶️ PICANTE</div>
+              <img src="fotos/fire.jpg" alt="Quadruple Fire" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🔥</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">QUADRUPLE FIRE</h3>
+                <p class="descricao-item">Morango, pimenta, canela, gengibre e um toque de mel. Aquece até o Diamante!</p>
+                <div class="preco-item"><span class="price-tag">R$ 16,00</span></div>
+                <span class="cardapio-numero">#002</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Smoothie 3 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('❄️ DIAMANTE FREEZE! GELO CÓSMICO'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">❄️ -20°C</div>
+              <img src="fotos/diamante.jpg" alt="Diamante Freeze" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">❄️</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">DIAMANTE FREEZE</h3>
+                <p class="descricao-item">Mirtilo, leite condensado, raspas de limão e gelo cristalizado. Refrescância alienígena.</p>
+                <div class="preco-item"><span class="price-tag">R$ 17,00</span></div>
+                <span class="cardapio-numero">#003</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Smoothie 4 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('⚡ XLR8 ENERGIA! VELOCIDADE PURA'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">⚡ RÁPIDO</div>
+              <img src="fotos/xlr8.jpg" alt="XLR8 Energia" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">⚡</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">XLR8 ENERGIA</h3>
+                <p class="descricao-item">Laranja, maracujá, taurina, guaraná e um toque de ginseng. Acelera o metabolismo!</p>
+                <div class="preco-item"><span class="price-tag">R$ 19,00</span></div>
+                <span class="cardapio-numero">#004</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Smoothie 5 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('💎 DIAMANTE ROSE! SABOR LUXUOSO'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">💎 LUXO</div>
+              <img src="fotos/rose.jpg" alt="Diamante Rose" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">💎</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">DIAMANTE ROSE</h3>
+                <p class="descricao-item">Framboesa, morango, leite de rosas, chantilly rosa e glitter comestível.</p>
+                <div class="preco-item"><span class="price-tag">R$ 22,00</span></div>
+                <span class="cardapio-numero">#005</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Smoothie 6 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🧀 WHAMPIRE CHEESE! SABOR ASSUSTADOR'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🧀 CREMOSO</div>
+              <img src="fotos/quejo.jpg" alt="Whampire Cheese" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🧀</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">WHAMPIRE CHEESE</h3>
+                <p class="descricao-item">Doce de leite, queijo cremoso, caramelo salgado e biscoitos triturados.</p>
+                <div class="preco-item"><span class="price-tag">R$ 15,00</span></div>
+                <span class="cardapio-numero">#006</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- CATEGORIA 2: CAFÉS ENERGÉTICOS (4 itens) -->
+      <div class="text-center mt-5">
+        <span class="categoria-titulo"><i class="bi bi-cup-hot"></i> CAFÉS ENERGÉTICOS</span>
+      </div>
+      <div class="row g-5 mt-3">
+        <!-- Café 1 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('☕ OMNITRIX COFFEE! PODER TOTAL'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">☕ CLÁSSICO</div>
+              <img src="fotos/relogio.jpg" alt="Omnitrix Coffee" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">☕</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">OMNITRIX COFFEE</h3>
+                <p class="descricao-item">Café expresso duplo, leite vaporizado, canela e uma pitada de noz-moscada.</p>
+                <div class="preco-item"><span class="price-tag">R$ 12,00</span></div>
+                <span class="cardapio-numero">#007</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Café 2 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('⚡ FOUR ARMS LATTE! FORÇA BRUTA'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">💪 FORÇA</div>
+              <img src="fotos/fortin.jpg" alt="Four Arms Latte" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">💪</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">FOUR ARMS LATTE</h3>
+                <p class="descricao-item">Café triplo, chocolate amargo, pimenta cayena e leite cremoso.</p>
+                <div class="preco-item"><span class="price-tag">R$ 14,00</span></div>
+                <span class="cardapio-numero">#008</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Café 3 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🌌 GRAY MATTER CAPPUCCINO'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🧠 INTELIGENTE</div>
+              <img src="fotos/licor.jpg" alt="Gray Matter" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🧠</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">GRAY MATTER</h3>
+                <p class="descricao-item">Cappuccino cremoso, noz-moscada, licor 43 e espuma aveludada.</p>
+                <div class="preco-item"><span class="price-tag">R$ 16,00</span></div>
+                <span class="cardapio-numero">#009</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Café 4 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('👁️ EYE GUY MOCHA'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">👁️ VISUAL</div>
+              <img src="fotos/olhudo.jpg" alt="Eye Guy Mocha" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">👁️</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">EYE GUY MOCHA</h3>
+                <p class="descricao-item">Mocha com chocolate branco, calda de caramelo e olhos de açúcar colorido.</p>
+                <div class="preco-item"><span class="price-tag">R$ 15,00</span></div>
+                <span class="cardapio-numero">#010</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- CATEGORIA 3: MILKSHAKES MUTANTES (4 itens) -->
+      <div class="text-center mt-5">
+        <span class="categoria-titulo"><i class="bi bi-cup"></i> MILKSHAKES MUTANTES</span>
+      </div>
+      <div class="row g-5 mt-3">
+        <!-- Milkshake 1 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🍓 UPGRADE STRAWBERRY! SHINY'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🍓 MORANGO</div>
+              <img src="fotos/upup.jpg" alt="Upgrade Shake" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🍓</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">UPGRADE SHAKE</h3>
+                <p class="descricao-item">Morango, leite, calda metálica comestível, glitter e confeitos prateados.</p>
+                <div class="preco-item"><span class="price-tag">R$ 22,00</span></div>
+                <span class="cardapio-numero">#011</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Milkshake 2 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🦖 RIPJAWS CHOCOLATE'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🦈 TUBARÃO</div>
+              <img src="fotos/tubarao.jpg" alt="Ripjaws Shake" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🦈</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">RIPJAWS SHAKE</h3>
+                <p class="descricao-item">Chocolate, brigadeiro, granulado, calda de chocolate e dentes de açúcar.</p>
+                <div class="preco-item"><span class="price-tag">R$ 20,00</span></div>
+                <span class="cardapio-numero">#012</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Milkshake 3 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('👻 GHOSTFREAK VANILLA'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">👻 FANTASMA</div>
+              <img src="fotos/fantasma.jpg" alt="Ghostfreak" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">👻</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">GHOSTFREAK</h3>
+                <p class="descricao-item">Baunilha, algodão doce, glitter prateado e nuvem de açúcar.</p>
+                <div class="preco-item"><span class="price-tag">R$ 19,00</span></div>
+                <span class="cardapio-numero">#013</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Milkshake 4 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🪨 PEDRA FUNDA CHOCOLATE'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🪨 ROCHOSO</div>
+              <img src="fotos/pedra.jpg" alt="Pedra Funda" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🪨</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">PEDRA FUNDA</h3>
+                <p class="descricao-item">Chocolate com castanhas, crocante de biscoito e calda de caramelo.</p>
+                <div class="preco-item"><span class="price-tag">R$ 18,00</span></div>
+                <span class="cardapio-numero">#014</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- CATEGORIA 4: BEBIDAS QUENTES (2 itens) -->
+      <div class="text-center mt-5">
+        <span class="categoria-titulo"><i class="bi bi-thermometer-hot"></i> BEBIDAS QUENTES</span>
+      </div>
+      <div class="row g-5 mt-3 justify-content-center">
+        <!-- Quente 1 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🔥 HEATBLAST HOT CHOCOLATE'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🔥 FOGO</div>
+              <img src="fotos/quente.jpg" alt="Heatblast Chocolate" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🔥</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">HEATBLAST CHOCOLATE</h3>
+                <p class="descricao-item">Chocolate quente com pimenta, canela e marshmallows em chamas.</p>
+                <div class="preco-item"><span class="price-tag">R$ 14,00</span></div>
+                <span class="cardapio-numero">#015</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Quente 2 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('❄️ ARCTIGUANA TEA'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">❄️ GELADO</div>
+              <img src="fotos/gelo.jpg" alt="Arctiguana Tea" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">❄️</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">ARCTIGUANA TEA</h3>
+                <p class="descricao-item">Chá de hortelã, limão, mel e gelo seco (efeito especial).</p>
+                <div class="preco-item"><span class="price-tag">R$ 13,00</span></div>
+                <span class="cardapio-numero">#016</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- CATEGORIA 5: SUCOS NATURAIS (2 itens) -->
+      <div class="text-center mt-5">
+        <span class="categoria-titulo"><i class="bi bi-tree"></i> SUCOS NATURAIS</span>
+      </div>
+      <div class="row g-5 mt-3 justify-content-center">
+        <!-- Suco 1 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('🌿 WILDVINE JUICE'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">🌿 VERDE</div>
+              <img src="fotos/juice.jpg" alt="Wildvine Juice" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">🌿</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">WILDVINE JUICE</h3>
+                <p class="descricao-item">Couve, laranja, gengibre, maçã e clorofila (energia natural).</p>
+                <div class="preco-item"><span class="price-tag">R$ 14,00</span></div>
+                <span class="cardapio-numero">#017</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Suco 2 -->
+        <div class="col-lg-4 col-md-6">
+          <a href="#" class="menu-card-wrapper" onclick="alert('💧 WATER HAZARD LEMONADE'); return false;">
+            <div class="menu-card">
+              <div class="promo-badge">💧 ÁGUA</div>
+              <img src="fotos/agua.jpg" alt="Water Hazard" class="menu-foto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="menu-foto-placeholder" style="display: none;">💧</div>
+              <div class="p-4 text-center">
+                <h3 class="item-nome">WATER HAZARD</h3>
+                <p class="descricao-item">Limão siciliano, água de coco, hortelã e gelo cristal.</p>
+                <div class="preco-item"><span class="price-tag">R$ 12,00</span></div>
+                <span class="cardapio-numero">#018</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mensagem de rodapé do cardápio -->
+      <div class="text-center mt-5">
+        <div class="box-10 d-inline-block p-5" style="max-width: 800px;" onclick="alert('🍔 CARDÁPIO COMPLETO COM 18 ITENS! APROVEITE');">
+          <p class="fs-2 mb-0"><i class="bi bi-hand-index-thumb"></i> 18 BEBIDAS • 6 CATEGORIAS • CLIQUE E PEÇA JÁ</p>
+          <p class="fs-3 mt-3">TODAS AS FOTOS 1024x1024 ESTÃO PERFEITAS!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CARROSSEL DE BEBIDAS EM DESTAQUE ===== -->
+  <section id="destaques" class="py-5" style="background: linear-gradient(145deg, #301934, #1a0b2e, #0f041f);">
+    <div class="container">
+      <h2 class="section-title text-center text-white">🔥 BEBIDAS EM DESTAQUE</h2>
+      <p class="text-center fs-2 text-white mb-5">AS 6 MAIS PEDIDAS DA SEMANA</p>
+
+      <div class="destaque-carrossel">
+        <div id="carouselDestaques" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <div class="destaque-card text-center" onclick="alert('🥤 ALIEN SMOOTHY - O MAIS VENDIDO!');">
+                <div class="destaque-icone">👽</div>
+                <h3 class="destaque-nome">ALIEN SMOOTHY</h3>
+                <p class="fs-3">O clássico verde que brilha no escuro</p>
+                <span class="destaque-preco">R$ 18,00</span>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <div class="destaque-card text-center" onclick="alert('🔥 QUADRUPLE FIRE - O MAIS QUENTE!');">
+                <div class="destaque-icone">🔥</div>
+                <h3 class="destaque-nome">QUADRUPLE FIRE</h3>
+                <p class="fs-3">A bebida do Heatblast - picante e doce</p>
+                <span class="destaque-preco">R$ 16,00</span>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <div class="destaque-card text-center" onclick="alert('❄️ DIAMANTE FREEZE - O MAIS REFRESCANTE!');">
+                <div class="destaque-icone">❄️</div>
+                <h3 class="destaque-nome">DIAMANTE FREEZE</h3>
+                <p class="fs-3">Gelado como os cristais do Diamante</p>
+                <span class="destaque-preco">R$ 17,00</span>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="carousel-item">
+              <div class="destaque-card text-center" onclick="alert('⚡ XLR8 ENERGIA - O MAIS RÁPIDO!');">
+                <div class="destaque-icone">⚡</div>
+                <h3 class="destaque-nome">XLR8 ENERGIA</h3>
+                <p class="fs-3">Energético para você acelerar</p>
+                <span class="destaque-preco">R$ 19,00</span>
+              </div>
+            </div>
+            <!-- Slide 5 -->
+            <div class="carousel-item">
+              <div class="destaque-card text-center" onclick="alert('💎 DIAMANTE ROSE - O MAIS LUXUOSO!');">
+                <div class="destaque-icone">💎</div>
+                <h3 class="destaque-nome">DIAMANTE ROSE</h3>
+                <p class="fs-3">Framboesa com glitter comestível</p>
+                <span class="destaque-preco">R$ 22,00</span>
+              </div>
+            </div>
+            <!-- Slide 6 -->
+            <div class="carousel-item">
+              <div class="destaque-card text-center" onclick="alert('🧀 WHAMPIRE CHEESE - O MAIS CREMOSO!');">
+                <div class="destaque-icone">🧀</div>
+                <h3 class="destaque-nome">WHAMPIRE CHEESE</h3>
+                <p class="fs-3">Doce de leite com queijo cremoso</p>
+                <span class="destaque-preco">R$ 15,00</span>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselDestaques" data-bs-slide="prev">
+            <span class="bg-dark p-4 rounded-circle fs-1">◀</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselDestaques" data-bs-slide="next">
+            <span class="bg-dark p-4 rounded-circle fs-1">▶</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DESTAQUES CARDS ===== -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">⚡ POR QUE A MR. SMOOTHY?</h2>
+      <div class="row g-5 mt-3">
+        <div class="col-md-4">
+          <div class="card-smoothy text-center" onclick="alert('🥤 SMOOTHIES ESPECIAIS! FEITOS COM AMOR');">
+            <span class="feature-icon-lg">🥤</span>
+            <h3 class="mt-4 fs-1">+20 SABORES</h3>
+            <p class="fs-3">Smoothies para todos os aliens do Omnitrix</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-smoothy text-center" onclick="alert('☕ CAFÉS PREMIUM! GRÃOS SELECIONADOS');">
+            <span class="feature-icon-lg">☕</span>
+            <h3 class="mt-4 fs-1">CAFÉS ESPECIAIS</h3>
+            <p class="fs-3">Torra exclusiva do Mr. Smoothy</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-smoothy text-center" onclick="alert('🕹️ AMBIENTE TEMÁTICO! VENHA CONHECER');">
+            <span class="feature-icon-lg">🕹️</span>
+            <h3 class="mt-4 fs-1">AMBIENTE CARTOON</h3>
+            <p class="fs-3">Parece que você está no desenho</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCALIZAÇÃO ===== -->
+  <section id="localizacao" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">📍 BASE SECRETA</h2>
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <div class="box-10 h-100" onclick="alert('📍 BELLWOOD - CENTRO! VENHA NOS VISITAR');">
+            <h3 class="fs-1"><i class="bi bi-pin-map"></i> ONDE FICA</h3>
+            <div class="location-mini-card mt-4">
+              <p class="fw-black fs-2">📍 BELLWOOD - CENTRO</p>
+              <p class="fs-3">🕒 Seg - Sáb: 8h às 23h | Dom: 10h às 20h</p>
+              <p class="fs-3">⚡ Referência: lado da loja do Sr. Smoothy</p>
+              <p class="fs-3">🚗 Estacionamento próprio para 50 carros</p>
+              <p class="fs-3">🚇 Metrô: Estação Bellwood (5 min a pé)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="box-10 h-100" onclick="alert('📞 LIGUE AGORA: (11) 99999-9999');">
+            <h4 class="fs-1">📞 CONTATO</h4>
+            <p class="fs-1 fw-bold">(11) 99999-9999</p>
+            <p class="fs-2"><i class="bi bi-whatsapp"></i> (11) 98888-7777</p>
+            <p class="fs-2">🔥 AMBIENTE 100% CARTOON</p>
+            <p class="fs-2">🎮 Wi-Fi grátis • Jogos retrô • Área kids</p>
+            <p class="fs-2">🎤 Karaokê toda sexta</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE + CONTATO ===== -->
+  <section id="sobre" class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <div class="box-10" onclick="alert('SOBRE A MR. SMOOTHY: A CAFETERIA DO BEN 10 DESDE 2026!');">
+            <h3 class="fs-1"><i class="bi bi-info-circle"></i> SOBRE NÓS</h3>
+            <p class="fs-2">Mr. Smoothy é a cafeteria oficial do universo Ben 10!</p>
+            <p class="fs-3">Cada smoothie é inspirado em um alien diferente. O ambiente parece um episódio do desenho. Roxo, verde neon e muita atitude. Venha tomar um smoothie com o Ben, Gwen e o Vô Max!</p>
+            <p class="fs-2"><i class="bi bi-stars"></i> Desde 2026 servindo o multiverso</p>
+            <p class="fs-3">✓ Mais de 50.000 clientes atendidos</p>
+            <p class="fs-3">✓ 18 sabores exclusivos</p>
+            <p class="fs-3">✓ Eventos temáticos todo mês</p>
+          </div>
+        </div>
+        <div class="col-lg-6" id="contato">
+          <div class="box-10">
+            <h4 class="fs-1"><i class="bi bi-chat"></i> FALE CONOSCO</h4>
+            <form onsubmit="alert('📨 MENSAGEM ENVIADA! VOCÊ GANHOU 15% DE DESCONTO NA PRIMEIRA COMPRA'); return false;">
+              <input type="text" class="form-control form-control-custom mb-4" placeholder="SEU NOME" required>
+              <input type="email" class="form-control form-control-custom mb-4" placeholder="E-MAIL" required>
+              <input type="tel" class="form-control form-control-custom mb-4" placeholder="TELEFONE">
+              <select class="form-control form-control-custom mb-4">
+                <option>ASSUNTO: ESCOLHA UMA OPÇÃO</option>
+                <option>PEDIDOS</option>
+                <option>RESERVAS</option>
+                <option>EVENTOS</option>
+                <option>SUGESTÕES</option>
+                <option>RECLAMAÇÕES</option>
+              </select>
+              <textarea class="form-control form-control-custom mb-4" rows="5" placeholder="SUA MENSAGEM (ou peça seu smoothie)" required></textarea>
+              <button type="submit" class="btn btn-smoothy w-100 fs-1 py-4">ENVIAR <i class="bi bi-send"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMOÇÕES ===== -->
+  <section id="promocoes" class="py-5" style="background: linear-gradient(145deg, #ffd966, #ffb347);">
+    <div class="container">
+      <h2 class="section-title text-center">🎉 PROMOÇÕES DO DIA</h2>
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div class="card-smoothy text-center p-4" onclick="alert('🔥 PROMO: COMPRE 2 LEVE 3! VÁLIDO HOJE');">
+            <span class="feature-icon-lg">🔥</span>
+            <h3 class="mt-3">COMPRE 2 LEVE 3</h3>
+            <p class="fs-3">Em todos os smoothies verdes</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-smoothy text-center p-4" onclick="alert('☕ CAFÉ DA TARDE: 50% OFF DAS 14H ÀS 16H');">
+            <span class="feature-icon-lg">☕</span>
+            <h3 class="mt-3">CAFÉ DA TARDE</h3>
+            <p class="fs-3">50% off das 14h às 16h</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-smoothy text-center p-4" onclick="alert('🎂 ANIVERSARIANTE GANHA SOBREMESA GRÁTIS');">
+            <span class="feature-icon-lg">🎂</span>
+            <h3 class="mt-3">ANIVERSARIANTE</h3>
+            <p class="fs-3">Sobremesa grátis + música</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVENTOS ===== -->
+  <section id="eventos" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">🎪 PRÓXIMOS EVENTOS</h2>
+      <div class="row g-4 mt-4">
+        <div class="col-md-6">
+          <div class="box-10" onclick="alert('🎤 KARAOKÊ OMNITRIX! 15/04 - 19H');">
+            <h3 class="fs-1">🎤 KARAOKÊ OMNITRIX</h3>
+            <p class="fs-2">15 de Abril • 19h</p>
+            <p>Cante como o Ben 10! Prêmios para as melhores vozes alienígenas</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="box-10" onclick="alert('👽 ENCONTRO DE COSPLAY! 22/04 - 16H');">
+            <h3 class="fs-1">👽 ENCONTRO DE COSPLAY</h3>
+            <p class="fs-2">22 de Abril • 16h</p>
+            <p>Venha fantasiado de seu alien favorito e ganhe um smoothie grátis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AVALIAÇÕES ===== -->
+  <section class="py-5" style="background: linear-gradient(145deg, #e6e6fa, #d8bfd8);">
+    <div class="container">
+      <h2 class="section-title text-center">⭐ AVALIAÇÕES</h2>
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div class="card-smoothy text-center p-4">
+            <span class="fs-1">⭐⭐⭐⭐⭐</span>
+            <p class="fs-3 mt-2">"Melhor cafeteria do multiverso! O Alien Smoothy é sensacional!"</p>
+            <p class="fs-4">- Ben Tennyson</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-smoothy text-center p-4">
+            <span class="fs-1">⭐⭐⭐⭐⭐</span>
+            <p class="fs-3 mt-2">"Adorei o ambiente! Parece que tô dentro do desenho!"</p>
+            <p class="fs-4">- Gwen Tennyson</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-smoothy text-center p-4">
+            <span class="fs-1">⭐⭐⭐⭐⭐</span>
+            <p class="fs-3 mt-2">"O café do Four Arms é forte igual a mim! Aprovo!"</p>
+            <p class="fs-4">- Four Arms</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer-10 text-center" onclick="alert('OBRIGADO POR VISITAR A MR. SMOOTHY! VOLTE SEMPRE! 🥤');">
+    <p class="fs-1">© 2026 MR. SMOOTHY • A CAFETERIA DO BEN 10</p>
+    <p class="fs-2"><i class="bi bi-cup-straw"></i> 18 BEBIDAS • 6 CATEGORIAS • 100% CARTOON</p>
+    <p class="fs-2">Feito por fãs • Para fãs • Bellwood - Centro</p>
+    <p class="fs-3 mt-4">
+      <i class="bi bi-instagram mx-3"></i>
+      <i class="bi bi-facebook mx-3"></i>
+      <i class="bi bi-tiktok mx-3"></i>
+      <i class="bi bi-youtube mx-3"></i>
+      <i class="bi bi-twitter-x mx-3"></i>
+    </p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
